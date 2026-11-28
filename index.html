@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="description" content="Generate Free Fire access tokens easily with HSxMASTER's Access Generator. Extract Eat tokens from kiosgamer URLs and get your FF token instantly.">
+<meta name="theme-color" content="#07070c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ACCESS GENERATOR">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/rajhashim4488-cloud/Logo.maker/main/logo.png">
+<link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22ACCESS%20GENERATOR%20%7C%20%40HSxMASTER%22%2C%22short_name%22%3A%22ACCESS%20GEN%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2307070c%22%2C%22theme_color%22%3A%22%2307070c%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2Frajhashim4488-cloud%2FLogo.maker%2Fmain%2Flogo.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fraw.githubusercontent.com%2Frajhashim4488-cloud%2FLogo.maker%2Fmain%2Flogo.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
 <title>ACCESS GENERATOR | @HSxMASTER</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://cdn.tailwindcss.com/"></script>
@@ -390,8 +396,7 @@ body {
       <a href="https://t.me/crackingteam22" target="_blank" class="social-pill">
         <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
           <i class="fab fa-telegram-plane text-xs"></i>
-        </span>
-        <span class="text-xs font-semibold text-gray-200">Telegram</span>
+        </span>-gray-200">Telegram</span>
       </a>
       <a href="https://www.tiktok.com/@hsxmaster?_r=1&_t=ZS-9AoqYMyBi57" target="_blank" class="social-pill">
         <span class="w-6 h-6 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
@@ -695,6 +700,71 @@ for (let i = 0; i < modals.length; i++) {
     }
   });
 }
+
+// Inline PWA Manifest & Service Worker via Blob URL (single HTML file)
+(function setupInlinePWA() {
+  try {
+    const manifestObj = {
+      name: "ACCESS GENERATOR | @HSxMASTER",
+      short_name: "ACCESS GEN",
+      start_url: "./",
+      scope: "./",
+      display: "standalone",
+      background_color: "#07070c",
+      theme_color: "#07070c",
+      icons: [
+        {
+          src: "https://raw.githubusercontent.com/rajhashim4488-cloud/Logo.maker/main/logo.png",
+          sizes: "192x192",
+          type: "image/png"
+        },
+        {
+          src: "https://raw.githubusercontent.com/rajhashim4488-cloud/Logo.maker/main/logo.png",
+          sizes: "512x512",
+          type: "image/png"
+        }
+      ]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const manifestLink = document.getElementById("pwa-manifest-link");
+    if (manifestLink) {
+      manifestLink.setAttribute("href", manifestUrl);
+    }
+
+    if ("serviceWorker" in navigator) {
+      const swCode = `
+        const CACHE_NAME = "hsxmaster-access-gen-v1";
+        self.addEventListener("install", (event) => {
+          self.skipWaiting();
+        });
+        self.addEventListener("activate", (event) => {
+          event.waitUntil(
+            caches.keys().then((keys) =>
+              Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+            ).then(() => self.clients.claim())
+          );
+        });
+        self.addEventListener("fetch", (event) => {
+          if (event.request.method !== "GET") return;
+          event.respondWith(
+            fetch(event.request).catch(() => caches.match(event.request))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(() => {});
+      });
+    }
+  } catch (err) {
+    console.warn("PWA setup notice:", err);
+  }
+})();
 </script>
 </body>
 </html>
+
+        <span class="text-xs font-semibold text
